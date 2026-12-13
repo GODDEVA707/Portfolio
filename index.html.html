@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devakkumar C | Game Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17133a;--panel:#241e5c;--panel2:#2e2778;--ink:#f3efff;--mute:#b3aae6;
+  --yellow:#ffd23f;--pink:#ff4f8b;--cyan:#3ddcff;--line:#4a41a8;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f1edff;--panel:#fff;--panel2:#e4defc;--ink:#1d1750;--mute:#5a509e;
+  --yellow:#c78a00;--pink:#d41f64;--cyan:#0a7fa5;--line:#9a8fe0;}}
+:root[data-theme="light"]{--bg:#f1edff;--panel:#fff;--panel2:#e4defc;--ink:#1d1750;--mute:#5a509e;--yellow:#c78a00;--pink:#d41f64;--cyan:#0a7fa5;--line:#9a8fe0}
+:root[data-theme="dark"]{--bg:#17133a;--panel:#241e5c;--panel2:#2e2778;--ink:#f3efff;--mute:#b3aae6;--yellow:#ffd23f;--pink:#ff4f8b;--cyan:#3ddcff;--line:#4a41a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Chakra Petch",system-ui,sans-serif;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--bg);opacity:.93;z-index:-1}
+.px{font-family:"Press Start 2P",monospace;line-height:1.5;letter-spacing:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;padding:16px 0}
+nav .logo{font-size:12px;color:var(--yellow);text-decoration:none}
+nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px}
+nav ul a:hover{color:var(--cyan)}
+.hero{padding:32px 0 20px}
+.hero h1{font-size:clamp(22px,5.2vw,46px);margin:0 0 18px;color:var(--ink);text-shadow:4px 4px 0 var(--pink)}
+.hero p.sub{max-width:60ch;color:var(--mute);margin:0 0 22px;font-size:18px}
+.cabinet{background:var(--panel);border:4px solid var(--line);box-shadow:8px 8px 0 var(--pink);padding:12px;position:relative}
+.hud{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--yellow);padding:4px 4px 12px;flex-wrap:wrap}
+canvas{display:block;width:100%;height:auto;background:var(--bg);image-rendering:pixelated;cursor:pointer;border:2px solid var(--line);touch-action:manipulation}
+.hint{font-size:15px;color:var(--mute);margin:12px 4px 2px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{font-family:"Press Start 2P",monospace;font-size:11px;padding:14px 16px;background:var(--yellow);color:#1b1540;text-decoration:none;border:0;box-shadow:4px 4px 0 var(--pink);cursor:pointer;display:inline-block}
+.btn.alt{background:var(--panel2);color:var(--ink);box-shadow:4px 4px 0 var(--cyan)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--pink)}
+section{padding:56px 0 8px}
+h2{font-size:clamp(14px,2.8vw,20px);margin:0 0 8px;color:var(--cyan)}
+.lead{color:var(--mute);margin:0 0 26px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+.stat{background:var(--panel);border:3px solid var(--line);padding:14px}
+.stat b{display:block;font:400 18px "Press Start 2P",monospace;color:var(--yellow);margin-bottom:8px}
+.stat span{color:var(--mute);font-size:15px}
+.levels{display:grid;gap:18px}
+.level{background:var(--panel);border:4px solid var(--line);padding:0}
+.level button.head{all:unset;box-sizing:border-box;display:flex;gap:16px;align-items:center;width:100%;padding:18px;cursor:pointer}
+.level button.head:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+.badge{flex:none;width:58px;height:58px;display:grid;place-items:center;font:400 15px "Press Start 2P",monospace;background:var(--pink);color:#fff}
+.level:nth-child(2) .badge{background:var(--cyan);color:#10163a}
+.level:nth-child(3) .badge{background:var(--yellow);color:#1b1540}
+.level h3{margin:0;font:400 13px/1.5 "Press Start 2P",monospace}
+.level .engine{color:var(--mute);font-size:15px}
+.chev{margin-left:auto;font:400 14px "Press Start 2P",monospace;color:var(--yellow);transition:transform .2s}
+.level[data-open="true"] .chev{transform:rotate(90deg)}
+.body{display:none;padding:0 18px 18px 92px}
+.level[data-open="true"] .body{display:block}
+.body ul{margin:0 0 12px;padding-left:20px}
+.body li{margin:4px 0}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:14px;padding:2px 10px;background:var(--panel2);border:2px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px}
+.sk{background:var(--panel);border:3px solid var(--line);padding:12px 14px}
+.sk div{display:flex;justify-content:space-between;margin-bottom:8px}
+.sk .lv{font:400 10px "Press Start 2P",monospace;color:var(--yellow);align-self:center}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.bar i{height:12px;background:var(--panel2)}
+.bar i.on{background:var(--cyan)}
+.focus .sk{border-color:var(--pink)}
+.focus .bar i.on{background:var(--pink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:3px solid var(--line);padding:16px 18px}
+.card h3{font:400 11px/1.6 "Press Start 2P",monospace;margin:0 0 4px;color:var(--yellow)}
+.card .meta{color:var(--mute);font-size:15px;margin-bottom:8px}
+.card p,.card ul{margin:0}.card ul{padding-left:20px}
+.award{display:flex;gap:12px;align-items:flex-start}
+.award em{font-style:normal;font-size:22px}
+.contact{text-align:center;padding:56px 0 24px}
+.contact h2{font-size:clamp(16px,4vw,28px);color:var(--yellow);text-shadow:3px 3px 0 var(--pink);margin-bottom:18px}
+.contact p{color:var(--mute);max-width:52ch;margin:0 auto 24px}
+.contact .btns{justify-content:center}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 0 36px}
+.blink{animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:640px){.body{padding-left:18px}.badge{width:46px;height:46px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}html{scroll-behavior:auto}.chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <a class="logo px" href="#top">DEVAKKUMAR C</a>
+  <ul><li><a href="#levels">Levels</a></li><li><a href="#skills">Skills</a></li><li><a href="#quests">Quests</a></li><li><a href="#party">Guild</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header class="hero" id="top">
+  <h1 class="px">I BUILD GAMES.</h1>
+  <p class="sub">I’m Devakkumar, a Computer Science student at Excel Engineering College. Unity, Python and the web are my tools; a game that feels good to play is my goal. Play one of mine below.</p>
+  <div class="cabinet">
+    <div class="hud px"><span>SCORE <b id="sc">0</b></span><span>BEST <b id="hi">0</b></span><span id="state">PRESS START</span></div>
+    <canvas id="cv" width="800" height="240" tabindex="0" aria-label="Spiky Dasher mini game. Press space, up arrow, click or tap to jump over spikes."></canvas>
+    <p class="hint">Space, ↑, click or tap to jump. This is a tiny version of Spiky Dasher, one of my own projects.</p>
+  </div>
+  <div class="btns">
+    <a class="btn" href="#levels">Select level</a>
+    <a class="btn alt" href="#contact">Join my party</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>Games shipped</span></div>
+    <div class="stat"><b>3</b><span>Engines and stacks</span></div>
+    <div class="stat"><b>7.75</b><span>CGPA out of 10</span></div>
+    <div class="stat"><b>A+</b><span>Industrial training grade</span></div>
+  </div>
+</header>
+
+<section id="levels">
+  <h2 class="px">SELECT LEVEL</h2>
+  <p class="lead">Three games, three tech stacks. Open a level to see what I built and what I learned.</p>
+  <div class="levels">
+    <article class="level" data-open="true">
+      <button class="head" aria-expanded="true"><span class="badge">1</span><span><h3>Spiky Dasher</h3><span class="engine">Browser game | HTML5, CSS3, JavaScript | 2026</span></span><span class="chev">&gt;</span></button>
+      <div class="body">
+        <ul><li>Obstacle-dodging game that runs in any browser.</li><li>Collision detection, score tracking and responsive controls.</li><li>Tuned for smooth animation and a clean player experience.</li></ul>
+        <div class="tags"><span class="tag">Collision</span><span class="tag">Score system</span><span class="tag">Animation</span></div>
+      </div>
+    </article>
+    <article class="level" data-open="false">
+      <button class="head" aria-expanded="false"><span class="badge">2</span><span><h3>Flappy Bird Clone</h3><span class="engine">Python, Pygame | 2026</span></span><span class="chev">&gt;</span></button>
+      <div class="body">
+        <ul><li>Rebuilt the classic from scratch with Pygame.</li><li>Gravity physics, obstacle generation and scoring.</li><li>Taught me how game loops and event handling really work.</li></ul>
+        <div class="tags"><span class="tag">Gravity</span><span class="tag">Procedural pipes</span><span class="tag">Game loop</span></div>
+      </div>
+    </article>
+    <article class="level" data-open="false">
+      <button class="head" aria-expanded="false"><span class="badge">3</span><span><h3>Cubethon</h3><span class="engine">3D runner | Unity | 2026</span></span><span class="chev">&gt;</span></button>
+      <div class="body">
+        <ul><li>3D runner built in Unity with C# game object scripting.</li><li>Player movement, collision detection and level mechanics.</li><li>Practiced scene management across multiple levels.</li></ul>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">3D movement</span><span class="tag">Scenes</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="px">SKILL TREE</h2>
+  <p class="lead">Game-making skills are highlighted in pink. Bars show where I am today and where I’m leveling up.</p>
+  <div class="skills focus" id="sk1"></div>
+  <p class="lead" style="margin-top:26px">Supporting skills that power my games and tools:</p>
+  <div class="skills" id="sk2"></div>
+</section>
+
+<section id="quests">
+  <h2 class="px">QUEST LOG</h2>
+  <p class="lead">Training and internships that leveled me up before graduation.</p>
+  <div class="cols">
+    <div class="card"><h3>Web Development Intern</h3><div class="meta">Techvolt Software, Coimbatore | 2025 | 30 days</div><ul><li>Built responsive pages with HTML, CSS, Bootstrap and JavaScript.</li><li>Learned front-end best practices, now used in my web games.</li></ul></div>
+    <div class="card"><h3>C and C++ Training</h3><div class="meta">Techvolt Software, Coimbatore | 2025 | 30 days</div><ul><li>Strengthened the C and C++ foundations behind game engines.</li><li>Practiced object-oriented design.</li></ul></div>
+    <div class="card"><h3>Technical Intern</h3><div class="meta">Qmos Technologies, Chennai | 2025 | 15 days</div><ul><li>Industrial training on AI-driven embedded systems.</li><li>Graded A+ for performance.</li></ul></div>
+  </div>
+</section>
+
+<section id="party">
+  <h2 class="px">GUILD AND ACHIEVEMENTS</h2>
+  <p class="lead">Teams are where good games get made. I lead, organize and show up.</p>
+  <div class="cols">
+    <div class="card"><h3>Student Coordinator</h3><div class="meta">CSE Department, Activities Group</div><p>Ran workshops, technical events and internship awareness programs.</p></div>
+    <div class="card"><h3>Multimedia Member</h3><div class="meta">CSE Department | 2026</div><p>Designed promo graphics and multimedia for department events, which is good practice for game visuals.</p></div>
+    <div class="card"><h3>Student Coordinator</h3><div class="meta">CSE Department, Green Club</div><p>Coordinated awareness programs and student participation.</p></div>
+    <div class="card award"><em aria-hidden="true">🏆</em><div><h3>Yoga champion</h3><p>Winner at school, district, state and South India level. The same discipline and focus I bring to every build.</p></div></div>
+    <div class="card"><h3>Workshops unlocked</h3><ul><li>Dynamic UI Design in Figma (Kongu Engineering College)</li><li>Web/App Development (Crescent Moon Company)</li><li>Vehicular Ad-Hoc Networks (CIT)</li></ul></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="px">READY PLAYER TWO?</h2>
+  <p>I’m looking for a game development internship or junior role where I can ship, learn fast and grow with a team. Send me a message.</p>
+  <div class="btns">
+    <a class="btn" href="mailto:devakkumardevaraj@gmail.com">Email me</a>
+    <a class="btn alt" href="https://www.linkedin.com/in/devakkumar-c-8586b2385" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn alt" href="tel:+919025042892">Call</a>
+  </div>
+  <p style="margin-top:22px;font-size:15px">Erode, Tamil Nadu | +91 90250 42892 | devakkumardevaraj@gmail.com</p>
+</section>
+<footer><span class="px blink" style="font-size:10px">INSERT COIN</span><br>Made by Devakkumar C</footer>
+</div>
+
+<script>
+(function(){
+  // Skills
+  var game=[["Unity",6],["C++",7],["C",7],["Python (Pygame)",5],["JavaScript (web games)",3]];
+  var base=[["HTML",8],["CSS",6],["Bootstrap",6],["Git and GitHub",4]];
+  function build(id,list){
+    var el=document.getElementById(id),h="";
+    list.forEach(function(s){
+      h+='<div class="sk"><div><span>'+s[0]+'</span><span class="lv">LV '+s[1]+'</span></div><div class="bar" role="img" aria-label="'+s[0]+' level '+s[1]+' of 10" style="display:grid">';
+      for(var i=0;i<10;i++)h+='<i class="'+(i<s[1]?'on':'')+'"></i>';
+      h+='</div></div>';
+    });
+    el.innerHTML=h;
+  }
+  build("sk1",game);build("sk2",base);
+
+  // Level accordion
+  document.querySelectorAll(".level .head").forEach(function(b){
+    b.addEventListener("click",function(){
+      var l=b.parentNode,o=l.getAttribute("data-open")==="true";
+      l.setAttribute("data-open",o?"false":"true");
+      b.setAttribute("aria-expanded",o?"false":"true");
+    });
+  });
+
+  // Mini game
+  var cv=document.getElementById("cv"),c=cv.getContext("2d");
+  var W=cv.width,H=cv.height,G=H-40;
+  var scEl=document.getElementById("sc"),hiEl=document.getElementById("hi"),st=document.getElementById("state");
+  var css=getComputedStyle(document.documentElement);
+  function col(n){return css.getPropertyValue(n).trim()||"#fff"}
+  var C={};function refresh(){css=getComputedStyle(document.documentElement);C={bg:col("--bg"),line:col("--line"),y:col("--yellow"),p:col("--pink"),c:col("--cyan"),ink:col("--ink")}}
+  refresh();
+  if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener&&window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",refresh);
+  var p,obs,speed,score,best=0,state="idle",t=0,spawn,stars=[];
+  for(var i=0;i<30;i++)stars.push([Math.random()*W,Math.random()*(G-30),Math.random()*2+1]);
+  function reset(){p={x:70,y:G-30,w:30,h:30,vy:0,on:true};obs=[];speed=5;score=0;spawn=60;t=0}
+  function jump(){
+    if(state==="idle"||state==="over"){reset();state="run";st.textContent="GO!";return}
+    if(p.on){p.vy=-13.5;p.on=false}
+  }
+  function key(e){if(e.code==="Space"||e.code==="ArrowUp"){var r=cv.getBoundingClientRect();if(document.activeElement===cv||(r.top<innerHeight&&r.bottom>0)){e.preventDefault();jump()}}}
+  addEventListener("keydown",key);
+  cv.addEventListener("pointerdown",function(e){e.preventDefault();jump()});
+  function step(){
+    t++;
+    if(state==="run"){
+      p.vy+=0.8;p.y+=p.vy;
+      if(p.y>=G-p.h){p.y=G-p.h;p.vy=0;p.on=true}
+      spawn--;
+      if(spawn<=0){var n=Math.random()<0.3?2:1;obs.push({x:W+10,w:26*n,h:26+Math.random()*14});spawn=Math.max(32,60+Math.random()*50-speed*3)}
+      obs.forEach(function(o){o.x-=speed});
+      obs=obs.filter(function(o){return o.x+o.w>-10});
+      speed+=0.003;score+=speed/60;
+      for(var i=0;i<obs.length;i++){var o=obs[i];
+        if(p.x+p.w-6>o.x+6&&p.x+6<o.x+o.w-6&&p.y+p.h-4>G-o.h+8){
+          state="over";best=Math.max(best,Math.floor(score));hiEl.textContent=best;st.textContent="GAME OVER. TAP TO RETRY";}
+      }
+      scEl.textContent=Math.floor(score);
+    }
+    draw();requestAnimationFrame(step);
+  }
+  function draw(){
+    c.fillStyle=C.bg;c.fillRect(0,0,W,H);
+    c.fillStyle=C.ink;c.globalAlpha=.5;
+    stars.forEach(function(s){if(state==="run")s[0]-=s[2]*.4;if(s[0]<0)s[0]=W;c.fillRect(s[0],s[1],s[2],s[2])});
+    c.globalAlpha=1;
+    c.fillStyle=C.line;c.fillRect(0,G,W,4);
+    for(var x=-(t*speed%40||0);x<W;x+=40)c.fillRect(x,G+14,20,4);
+    if(!speed)return;
+    obs.forEach(function(o){
+      c.fillStyle=C.p;var n=Math.round(o.w/26),w=o.w/n;
+      for(var i=0;i<n;i++){c.beginPath();c.moveTo(o.x+i*w,G);c.lineTo(o.x+i*w+w/2,G-o.h);c.lineTo(o.x+(i+1)*w,G);c.fill()}
+    });
+    c.fillStyle=C.y;c.fillRect(p.x,p.y,p.w,p.h);
+    c.fillStyle=C.bg;c.fillRect(p.x+18,p.y+8,6,6);
+    c.fillStyle=C.c;c.fillRect(p.x-6,p.y+p.h-6,6,6);
+    if(state!=="run"){
+      c.fillStyle=C.ink;c.font='16px "Press Start 2P",monospace';c.textAlign="center";
+      c.fillText(state==="over"?"GAME OVER":"PRESS SPACE TO START",W/2,90);
+      c.textAlign="left";
+    }
+  }
+  reset();state="idle";
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
